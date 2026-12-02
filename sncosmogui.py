@@ -117,7 +117,8 @@ def fit_type_2(data, z_spec):
             ebv_val = res.parameters[res.param_names.index('hostebv')]
             results.append((rchi2, name, t0_val, ebv_val, res, fit_mod))
             print(results)
-        except Exception:
+        except Exception as e:
+            print(e)
             continue
 
     results.sort(key=lambda x: x[0])
